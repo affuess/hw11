@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8"><title>Бібліотечний фонд</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+</head>
+<body>
+    <nav class="deep-purple darken-4">
+        <div class="nav-wrapper container">
+            <a href="/" class="brand-logo">e-Library</a>
+            <ul class="right">
+                <li><a href="/?mode=all" class="btn {% if mode == 'all' %}amber darken-2{% else %}grey{% endif %}">Усі книги</a></li>
+                <li><a href="/?mode=available" class="btn {% if mode == 'available' %}amber darken-2{% else %}grey{% endif %}">В наявності</a></li>
+                <li><a href="/readers/" class="btn blue">Панель Читачів (Staff)</a></li>
+                <li><a href="/seed/" class="btn grey darken-2">Генерувати книги</a></li>
+                <li>
+                    <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+                        {% csrf_token %}<button type="submit" class="btn red" style="margin-left: 10px;">Вихід</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 30px;">
+        <h4>Каталог книг (Режим: {% if mode == 'available' %}В наявності{% else %}Усі книги{% endif %})</h4>
+        <table class="striped card" style="padding: 15px; margin-top: 20px;">
+            <thead>
+                <tr><th>Назва</th><th>Автор</th><th>Рік</th><th>Жанр</th><th>Видавництво</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+                {% for b in books %}
+                <tr>
+                    <td><b>{{ b.title }}</b></td><td>{{ b.author }}</td><td>{{ b.pub_year }}</td><td>{{ b.genre }}</td><td>{{ b.publisher }}</td>
+                    <td>
+                        {% if b.is_available %}
+                            <span class="badge green white-text" style="float:none; border-radius:4px;">В бібліотеці</span>
+                        {% else %}
+                            <span class="badge red white-text" style="float:none; border-radius:4px;">Видана читачу</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}<tr><td colspan="6">Книг не знайдено. Натисніть "Генерувати книги".</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
